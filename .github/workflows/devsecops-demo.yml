@@ -1,0 +1,36 @@
+name: DevSecOps CI/CD Demo
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Get your code
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    # 2. Build C++ program
+    - name: Compile C++ code
+      run: |
+        g++ main.cpp -o app
+        echo "C++ build successful"
+
+    # 3. Install HTMLHint (HTML checker)
+    - name: Install HTMLHint
+      run: npm install -g htmlhint
+
+    # 4. Run HTML scan
+    - name: Scan HTML for issues
+      run: htmlhint index.html
+
+    # 5. Secret scan (detect hardcoded passwords, keys)
+    - name: Secret Scan
+      uses: zricethezav/gitleaks-action@v2
+
+    # 6. Simulate deployment (only if all checks pass)
+    - name: Deploy Step
+      run: echo "Deployment successful!"
