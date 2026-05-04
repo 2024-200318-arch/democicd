@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevSecOps Demo</title>
+</head>
+<body>
+    <h1>Login Page</h1>
+
+    <form>
+        <label>Username:</label>
+        <input type="text" name="username">
+
+        <br><br>
+
+        <label>Password:</label>
+        <!-- BAD: hardcoded value + potential exposure -->
+        <input type="text" value="12345">
+
+        <br><br>
+
+        <!-- BAD: potential XSS -->
+        <input type="text" value="<script>alert('hack')</script>">
+
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
